@@ -1,5 +1,18 @@
 {
-  "name": "yayskodash.xyz",
-  "pages_build_output_dir": "dist",
-  "compatibility_date": "2026-04-02"
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // Must match the Worker's name in the Cloudflare dashboard.
+  "name": "yayskodash-xyz",
+  "compatibility_date": "2026-04-02",
+  // Keep the yayskodash-xyz.<account>.workers.dev address (the site's only one
+  // until a custom domain is attached) and a preview URL per version. Set
+  // explicitly so wrangler stops warning about the defaults on every deploy.
+  "workers_dev": true,
+  "preview_urls": true,
+  // No server code: Cloudflare serves the Vite build in dist as static files.
+  "assets": {
+    "directory": "./dist",
+    // Client-side routes (/more, /writing/...) get index.html instead of a
+    // 404; the app shows its own not-found page for unknown ones.
+    "not_found_handling": "single-page-application"
+  }
 }
